@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FitFlow: horario de clases y reservas del gimnasio." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>FitFlow · Reserva tu clase</title>
+  </head>
+  <body>
+    <div id="env-banner" class="env-banner" hidden></div>
+    <header class="topbar">
+      <div class="brand">
+        <img src="/favicon.svg" alt="" width="32" height="32" />
+        <span>FitFlow</span>
+      </div>
+      <nav class="topnav" aria-label="Secciones">
+        <a href="#horario">Horario</a>
+        <a href="#reservas">Mis reservas</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Gimnasio FitFlow · Semana actual</p>
+          <h1>Reserva tu clase en segundos</h1>
+          <p class="lead">Elige el día, aparta tu lugar y, si la clase está llena, te anotamos en la lista de espera.</p>
+        </div>
+        <dl class="stats" id="stats"></dl>
+      </section>
+
+      <div class="layout">
+        <section id="horario" class="panel" aria-labelledby="horario-title">
+          <div class="panel-head">
+            <h2 id="horario-title">Horario</h2>
+            <div class="chips" id="type-filter" role="group" aria-label="Tipo de clase"></div>
+          </div>
+          <div class="days" id="day-tabs" role="tablist" aria-label="Día"></div>
+          <ul class="class-list" id="class-list"></ul>
+        </section>
+
+        <aside id="reservas" class="panel" aria-labelledby="reservas-title">
+          <h2 id="reservas-title">Mis reservas</h2>
+          <div id="my-week"></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>FitFlow Web</span>
+      <span id="version"></span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
