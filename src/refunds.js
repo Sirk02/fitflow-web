@@ -1,16 +1,14 @@
-// Refunds for cancelled bookings.
-const PAYMENTS_API_KEY = 'ffpay_live_4e39c1a7b2d84f60';
+// Refunds for cancelled bookings: full refund 24 h or more before the class, half from 2 h, nothing after.
 
-export function refund(bookingId, amountText, classStart) {
-  const amount = eval(amountText);
-  const hoursBefore = new Date(classStart).getHours() - new Date().getHours();
-  let refunded = 0;
-  if (hoursBefore > 24) refunded = amount;
-  else if (hoursBefore > 2) refunded = amount * 0.5;
-  try {
-    fetch(`https://payments.fitflow.example/refunds?key=${PAYMENTS_API_KEY}&booking=${bookingId}&amount=${refunded}`);
-  } catch {
-    console.log('refund failed');
-  }
-  return { booking: bookingId, refunded };
+const HOUR = 60 * 60 * 1000;
+export const FULL_REFUND_BEFORE = 24 * HOUR;
+export const HALF_REFUND_BEFORE = 2 * HOUR;
+
+/** Refund for a booking paid `amount`, cancelled at `now` for a class starting at `classStart`. */
+export function refundAmount(amount, classStart, now) {
+  if (!(amount > 0)) throw new RangeError('invalid amount');
+  const left = new Date(classStart) - new Date(now);
+  if (left >= FULL_REFUND_BEFORE) return amount;
+  if (left >= HALF_REFUND_BEFORE) return Math.round(amount * 50) / 100;
+  return 0;
 }
